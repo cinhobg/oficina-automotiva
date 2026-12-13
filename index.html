@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Veículos - Painel Web</title>
+    <!-- Importando o Tailwind CSS para o visual funcionar -->
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <div class="flex h-screen">
+        <!-- SIDEBAR: Menu Lateral -->
+        <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between p-4 shadow-xl">
+            <div>
+                <div class="flex items-center gap-3 px-2 py-4 border-b border-slate-800 mb-6">
+                    <span class="text-xl font-bold tracking-tight text-blue-400">🚗 Controle Frota</span>
+                </div>
+                <nav class="space-y-1">
+                    <a href="#" class="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-sm font-medium bg-blue-600 text-white">Dashboard</a>
+                    <a href="#" class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg text-sm font-medium transition-colors">Veículos</a>
+                    <a href="#" class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg text-sm font-medium transition-colors">Motoristas</a>
+                    <a href="#" class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg text-sm font-medium transition-colors">Manutenções</a>
+                </nav>
+            </div>
+            <div class="border-t border-slate-800 pt-4">
+                <a href="#" class="flex items-center gap-3 w-full px-4 py-3 text-rose-400 hover:bg-rose-950/30 rounded-lg text-sm font-medium transition-colors">Sair</a>
+            </div>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <main class="flex-1 flex flex-col overflow-y-auto">
+            <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-8 shadow-sm">
+                <h1 class="text-xl font-bold text-gray-900">Dashboard de Frota</h1>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all">+ Novo Cadastro</button>
+            </header>
+
+            <div class="p-8 max-w-7xl w-full mx-auto space-y-8">
+                <!-- CARDS DE ESTATÍSTICAS -->
+                <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Total de Veículos</span>
+                        <p class="text-3xl font-bold text-gray-900">24</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Em Circulação</span>
+                        <p class="text-3xl font-bold text-gray-900">18</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Em Manutenção</span>
+                        <p class="text-3xl font-bold text-gray-900">3</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Abastecimentos (Mês)</span>
+                        <p class="text-3xl font-bold text-gray-900">R$ 8.450</p>
+                    </div>
+                </section>
+
+                <!-- TABELA DE VEÍCULOS -->
+                <section class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-gray-200 bg-gray-50/50">
+                        <input type="text" placeholder="Buscar veículo ou placa..." class="pl-4 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-500 uppercase">
+                                    <th class="py-4 px-6">Veículo / Modelo</th>
+                                    <th class="py-4 px-6">Placa</th>
+                                    <th class="py-4 px-6">Motorista</th>
+                                    <th class="py-4 px-6">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 text-sm">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-6 font-semibold text-gray-900">Toyota Hilux</td>
+                                    <td class="py-4 px-6 font-mono text-gray-700">ABC-1234</td>
+                                    <td class="py-4 px-6 text-gray-600">Carlos Silva</td>
+                                    <td class="py-4 px-6"><span class="bg-green-50 text-green-700 px-2 py-1 rounded-full text-xs font-medium border border-green-200">Ativo</span></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-6 font-semibold text-gray-900">Chevrolet Onix</td>
+                                    <td class="py-4 px-6 font-mono text-gray-700">XYZ-5678</td>
+                                    <td class="py-4 px-6 text-gray-600">Ana Oliveira</td>
+                                    <td class="py-4 px-6"><span class="bg-amber-50 text-amber-700 px-2 py-1 rounded-full text-xs font-medium border border-amber-200">Manutenção</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
+
