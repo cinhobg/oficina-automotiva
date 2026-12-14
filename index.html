@@ -4,94 +4,280 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Controle de Veículos - Painel Web</title>
-    <!-- Importando o Tailwind CSS para o visual funcionar -->
-    <script src="https://tailwindcss.com"></script>
+    <!-- CORREÇÃO DO CARREGAMENTO: Utilizando a CDN oficial e estável do Tailwind CSS Play -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
 </head>
-<body class="bg-gray-50 font-sans text-gray-800">
+<body class="bg-gray-50 font-sans text-gray-800 antialiased overflow-hidden">
 
-    <div class="flex h-screen">
-        <!-- SIDEBAR: Menu Lateral -->
-        <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between p-4 shadow-xl">
+    <div class="flex h-screen w-screen overflow-hidden">
+        
+        <!-- SIDEBAR: Menu Lateral Corrigido e Responsivo -->
+        <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between p-4 shadow-xl z-10 shrink-0">
             <div>
                 <div class="flex items-center gap-3 px-2 py-4 border-b border-slate-800 mb-6">
-                    <span class="text-xl font-bold tracking-tight text-blue-400">🚗 Controle Frota</span>
+                    <span class="text-xl font-bold tracking-tight text-blue-400 flex items-center gap-2">
+                        <span>🚗</span> Controle Frota
+                    </span>
                 </div>
-                <nav class="space-y-1">
-                    <a href="#" class="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-sm font-medium bg-blue-600 text-white">Dashboard</a>
-                    <a href="#" class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg text-sm font-medium transition-colors">Veículos</a>
-                    <a href="#" class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg text-sm font-medium transition-colors">Motoristas</a>
-                    <a href="#" class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg text-sm font-medium transition-colors">Manutenções</a>
+                <nav class="space-y-1" id="sidebar-nav">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-sm font-medium bg-blue-600 text-white transition-all text-left cursor-pointer">
+                        Dashboard
+                    </button>
+                    <button onclick="switchTab('veiculos')" id="nav-veiculos" class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg text-sm font-medium transition-all text-left cursor-pointer">
+                        Veículos
+                    </button>
+                    <button onclick="switchTab('motoristas')" id="nav-motoristas" class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg text-sm font-medium transition-all text-left cursor-pointer">
+                        Motoristas
+                    </button>
+                    <button onclick="switchTab('manutencoes')" id="nav-manutencoes" class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white rounded-lg text-sm font-medium transition-all text-left cursor-pointer">
+                        Manutenções
+                    </button>
                 </nav>
             </div>
             <div class="border-t border-slate-800 pt-4">
-                <a href="#" class="flex items-center gap-3 w-full px-4 py-3 text-rose-400 hover:bg-rose-950/30 rounded-lg text-sm font-medium transition-colors">Sair</a>
+                <button onclick="alert('Saindo do sistema...')" class="flex items-center gap-3 w-full px-4 py-3 text-rose-400 hover:bg-rose-950/30 rounded-lg text-sm font-medium transition-colors text-left cursor-pointer">
+                    Sair
+                </button>
             </div>
         </aside>
 
-        <!-- ÁREA PRINCIPAL -->
-        <main class="flex-1 flex flex-col overflow-y-auto">
-            <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-8 shadow-sm">
-                <h1 class="text-xl font-bold text-gray-900">Dashboard de Frota</h1>
-                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all">+ Novo Cadastro</button>
+        <!-- ÁREA PRINCIPAL COM SCROLL GERENCIADO -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            
+            <!-- HEADER FIXO -->
+            <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-8 shadow-sm shrink-0">
+                <h1 id="main-header-title" class="text-xl font-bold text-gray-900">Dashboard de Frota</h1>
+                <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all flex items-center gap-1 cursor-pointer">
+                    <span>+</span> Novo Cadastro
+                </button>
             </header>
 
-            <div class="p-8 max-w-7xl w-full mx-auto space-y-8">
-                <!-- CARDS DE ESTATÍSTICAS -->
-                <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                        <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Total de Veículos</span>
-                        <p class="text-3xl font-bold text-gray-900">24</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                        <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Em Circulação</span>
-                        <p class="text-3xl font-bold text-gray-900">18</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                        <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Em Manutenção</span>
-                        <p class="text-3xl font-bold text-gray-900">3</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                        <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Abastecimentos (Mês)</span>
-                        <p class="text-3xl font-bold text-gray-900">R$ 8.450</p>
-                    </div>
-                </section>
+            <!-- CONTEÚDO DINÂMICO DOS MENUS -->
+            <div class="flex-1 overflow-y-auto p-8">
+                <div class="max-w-7xl mx-auto space-y-8">
+                    
+                    <!-- 1. ABA DASHBOARD -->
+                    <div id="tab-dashboard" class="tab-content active space-y-8">
+                        <!-- CARDS DE ESTATÍSTICAS DINÂMICOS -->
+                        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition-all hover:shadow-md">
+                                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Total de Veículos</span>
+                                <p id="card-total" class="text-3xl font-bold text-gray-900 mt-1">2</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition-all hover:shadow-md">
+                                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Em Circulação</span>
+                                <p id="card-ativos" class="text-3xl font-bold text-green-600 mt-1">1</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition-all hover:shadow-md">
+                                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Em Manutenção</span>
+                                <p id="card-manutencao" class="text-3xl font-bold text-amber-600 mt-1">1</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition-all hover:shadow-md">
+                                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Abastecimentos (Mês)</span>
+                                <p class="text-3xl font-bold text-blue-600 mt-1">R$ 8.450</p>
+                            </div>
+                        </section>
 
-                <!-- TABELA DE VEÍCULOS -->
-                <section class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-                    <div class="p-5 border-b border-gray-200 bg-gray-50/50">
-                        <input type="text" placeholder="Buscar veículo ou placa..." class="pl-4 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                        <!-- TABELA DE RESUMO DE VEÍCULOS -->
+                        <section class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                            <div class="p-5 border-b border-gray-200 bg-gray-50/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <h3 class="font-bold text-gray-700">Status Recentes da Frota</h3>
+                                <input type="text" id="table-search" oninput="filterTable()" placeholder="Buscar veículo ou placa..." class="w-full sm:w-64 px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all">
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-500 uppercase">
+                                            <th class="py-4 px-6">Veículo / Modelo</th>
+                                            <th class="py-4 px-6">Placa</th>
+                                            <th class="py-4 px-6">Motorista</th>
+                                            <th class="py-4 px-6">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="vehicle-table-body" class="divide-y divide-gray-200 text-sm">
+                                        <!-- Inserido dinamicamente via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="border-b border-gray-200 bg-gray-50 text-xs font-semibold text-gray-500 uppercase">
-                                    <th class="py-4 px-6">Veículo / Modelo</th>
-                                    <th class="py-4 px-6">Placa</th>
-                                    <th class="py-4 px-6">Motorista</th>
-                                    <th class="py-4 px-6">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-200 text-sm">
-                                <tr class="hover:bg-gray-50">
-                                    <td class="py-4 px-6 font-semibold text-gray-900">Toyota Hilux</td>
-                                    <td class="py-4 px-6 font-mono text-gray-700">ABC-1234</td>
-                                    <td class="py-4 px-6 text-gray-600">Carlos Silva</td>
-                                    <td class="py-4 px-6"><span class="bg-green-50 text-green-700 px-2 py-1 rounded-full text-xs font-medium border border-green-200">Ativo</span></td>
-                                </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="py-4 px-6 font-semibold text-gray-900">Chevrolet Onix</td>
-                                    <td class="py-4 px-6 font-mono text-gray-700">XYZ-5678</td>
-                                    <td class="py-4 px-6 text-gray-600">Ana Oliveira</td>
-                                    <td class="py-4 px-6"><span class="bg-amber-50 text-amber-700 px-2 py-1 rounded-full text-xs font-medium border border-amber-200">Manutenção</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
+
+                    <!-- 2. ABA VEÍCULOS -->
+                    <div id="tab-veiculos" class="tab-content space-y-4">
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                            <h2 class="text-lg font-bold mb-2">Gerenciamento Base de Veículos</h2>
+                            <p class="text-gray-500 text-sm">Utilize o botão principal "+ Novo Cadastro" para alimentar a lista da frota de forma síncrona.</p>
+                        </div>
                     </div>
-                </section>
+
+                    <!-- 3. ABA MOTORISTAS -->
+                    <div id="tab-motoristas" class="tab-content space-y-4">
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                            <h2 class="text-lg font-bold mb-2">Cadastro de Motoristas Autorizados</h2>
+                            <p class="text-gray-500 text-sm">Área destinada ao controle de CNH, escalas e atribuições de chaves por turno.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. ABA MANUTENÇÕES -->
+                    <div id="tab-manutencoes" class="tab-content space-y-4">
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                            <h2 class="text-lg font-bold mb-2">Ordens de Serviço e Oficinas</h2>
+                            <p class="text-gray-500 text-sm">Histórico mecânico preventivo e corretivo dos ativos vinculados.</p>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </main>
     </div>
 
+    <!-- MODAL DE CADASTRO -->
+    <div id="cadastro-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4 transition-all">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-gray-100">
+            <div class="px-6 py-4 bg-gray-50 border-b border-gray-200 flex justify-between items-center">
+                <h3 class="text-base font-bold text-gray-900">Cadastrar Novo Veículo</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold cursor-pointer">&times;</button>
+            </div>
+            <form id="form-cadastro" onsubmit="handleCadastro(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Veículo / Modelo</label>
+                    <input type="text" id="input-modelo" required class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20" placeholder="Ex: Toyota Hilux">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Placa</label>
+                    <input type="text" id="input-placa" required class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20" placeholder="Ex: ABC-1234">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Motorista</label>
+                    <input type="text" id="input-motorista" required class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20" placeholder="Ex: Carlos Silva">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Status Inicial</label>
+                    <select id="input-status" class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white">
+                        <option value="Ativo">Ativo / Operando</option>
+                        <option value="Manutenção">Em Manutenção</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors shadow-sm cursor-pointer">Salvar Registro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- LOGICA SCRIPT -->
+    <script>
+        // Banco de dados simulado inicializado em memória local
+        let frotaData = [
+            { modelo: "Toyota Hilux", placa: "ABC-1234", motorista: "Carlos Silva", status: "Ativo" },
+            { modelo: "Chevrolet Onix", placa: "XYZ-5678", motorista: "Ana Oliveira", status: "Manutenção" }
+        ];
+
+        // Função de troca de Abas Corrigida
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('#sidebar-nav button').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('text-slate-400', 'hover:bg-slate-800', 'hover:text-white');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            const targetBtn = document.getElementById(`nav-${tabId}`);
+            targetBtn.classList.remove('text-slate-400', 'hover:bg-slate-800', 'hover:text-white');
+            targetBtn.classList.add('bg-blue-600', 'text-white');
+
+            const titles = {
+                dashboard: "Dashboard de Frota",
+                veiculos: "Controle de Veículos",
+                motoristas: "Gerenciamento de Motoristas",
+                manutencoes: "Histórico de Manutenções"
+            };
+            document.getElementById('main-header-title').innerText = titles[tabId];
+        }
+
+        // Renderiza a tabela e recalcula os contadores de métricas
+        function renderTable(dataToRender = frotaData) {
+            const tableBody = document.getElementById('vehicle-table-body');
+            tableBody.innerHTML = "";
+
+            dataToRender.forEach(item => {
+                const badgeClass = item.status === 'Ativo' 
+                    ? 'bg-green-50 text-green-700 border-green-200' 
+                    : 'bg-amber-50 text-amber-700 border-amber-200';
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-gray-50 transition-colors";
+                tr.innerHTML = `
+                    <td class="py-4 px-6 font-semibold text-gray-900">${item.modelo}</td>
+                    <td class="py-4 px-6 font-mono text-gray-700">${item.placa}</td>
+                    <td class="py-4 px-6 text-gray-600">${item.motorista}</td>
+                    <td class="py-4 px-6">
+                        <span class="px-2 py-1 rounded-full text-xs font-medium border ${badgeClass}">${item.status}</span>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+
+            document.getElementById('card-total').innerText = frotaData.length;
+            document.getElementById('card-ativos').innerText = frotaData.filter(i => i.status === 'Ativo').length;
+            document.getElementById('card-manutencao').innerText = frotaData.filter(i => i.status === 'Manutenção').length;
+        }
+
+        // Sistema de busca em tempo real por Placa ou Modelo
+        function filterTable() {
+            const query = document.getElementById('table-search').value.toLowerCase().trim();
+            const filtered = frotaData.filter(item => 
+                item.modelo.toLowerCase().includes(query) || 
+                item.placa.toLowerCase().includes(query) ||
+                item.motorista.toLowerCase().includes(query)
+            );
+            renderTable(filtered);
+        }
+
+        // Controle do Modal de Cadastro
+        function openModal() {
+            const modal = document.getElementById('cadastro-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        document.getElementById('cadastro-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        function closeModal() {
+            const modal = document.getElementById('cadastro-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('form-cadastro').reset();
+        }
+
+        // Captura o submit do formulário e insere na tabela sem recarregar a tela
+        function handleCadastro(event) {
+            event.preventDefault();
+
+            const novoVeiculo = {
+                modelo: document.getElementById('input-modelo').value,
+                placa: document.getElementById('input-placa').value.toUpperCase(),
+                motorista: document.getElementById('input-motorista').value,
+                status: document.getElementById('input-status').value
+            };
+
+            frotaData.unshift(novoVeiculo);
+            renderTable();
+            closeModal();
+            switchTab('dashboard');
+        }
+
+        window.onload = () => {
+            renderTable();
+        };
+    </script>
 </body>
 </html>
-
